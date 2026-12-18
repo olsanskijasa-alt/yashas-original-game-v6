@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yasha's Original Game</title>
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <div class="game-shell">
+    <div class="topbar">
+      <a href="../index.html" class="back">← В меню</a>
+      <div class="level-info">
+        <div class="level-name" id="levelLabel">Уровень 1</div>
+        <div class="level-hint" id="levelHint"></div>
+      </div>
+      <div class="hud">
+        <div class="hud-chip"><span class="hud-ic">💎</span><span id="crystalCounter">0 / 0</span></div>
+        <div class="hud-chip hp"><span class="hud-ic">❤</span><span>1</span></div>
+        <button id="resetBtn" class="hud-btn" title="Заново (R)">⟳</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <canvas id="game" width="1000" height="560"></canvas>
+
+      <div id="bossBar" class="boss-bar hidden">
+        <div class="boss-name">🐛 Шахтный червь</div>
+        <div class="boss-track"><div class="boss-fill" id="bossFill"></div></div>
+        <div class="boss-phase" id="bossPhase">Фаза 1</div>
+      </div>
+
+      <div id="dashIndicator" class="dash-indicator">
+        <div class="dash-icon">⇧</div>
+        <div class="dash-bar"><div class="dash-fill" id="dashFill"></div></div>
+      </div>
+
+      <div id="overlay" class="overlay">
+        <div class="overlay-card">
+          <h2 id="overlayTitle">Уровень 1</h2>
+          <p id="overlayText"></p>
+          <button id="overlayBtn" class="ov-btn">Старт</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls-hint">
+      <span><b>A/D</b> ходьба</span>
+      <span><b>W/Space</b> прыжок (держать — выше, у стены — wall jump)</span>
+      <span><b>Shift</b> dash</span>
+      <span><b>S</b> кувырок</span>
+      <span><b>ЛКМ/J</b> удар</span>
+      <span><b>ПКМ/K</b> бросок</span>
+      <span><b>R</b> рестарт</span>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
