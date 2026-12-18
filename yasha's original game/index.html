@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yasha's Original Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+
+  <div class="page">
+    <header class="hero">
+      <div class="hero-badge">⛏ Подземное приключение</div>
+      <h1>Yasha's <span>Original Game</span></h1>
+      <p class="hero-sub">20 уровней шахт, 7 видов монстров, паркур, ловушки и босс-червь. Пройди путь гоблина-рудокопа.</p>
+      <div class="hero-actions">
+        <a href="game/index.html" class="btn primary big">▶ Начать игру</a>
+        <a href="#tabs" class="btn ghost big">📖 Подробнее</a>
+      </div>
+    </header>
+
+    <section class="stats-bar">
+      <div class="stat"><div class="stat-num" id="statDone">0</div><div class="stat-lbl">Пройдено</div></div>
+      <div class="stat"><div class="stat-num" id="statTotal">20</div><div class="stat-lbl">Всего уровней</div></div>
+      <div class="stat"><div class="stat-num" id="statBest">1</div><div class="stat-lbl">Макс. доступно</div></div>
+      <div class="stat"><div class="stat-num" id="statCrystals">0</div><div class="stat-lbl">Кристаллов</div></div>
+    </section>
+
+    <section id="tabs" class="section tabs-section">
+      <div class="tab-buttons">
+        <button class="tab-btn active" data-tab="levels">📋 Уровни</button>
+        <button class="tab-btn" data-tab="controls">⚙ Управление</button>
+        <button class="tab-btn" data-tab="bestiary">👹 Бестиарий</button>
+        <button class="tab-btn" data-tab="traps">☠ Ловушки</button>
+      </div>
+
+      <div class="tab-content active" id="tab-levels">
+        <div class="section-head">
+          <h2>Выбор уровня</h2>
+          <button id="resetProgress" class="btn danger small">🗑 Сбросить</button>
+        </div>
+        <div id="levelGrid" class="level-grid"></div>
+      </div>
+
+      <div class="tab-content" id="tab-controls">
+        <h2>Управление</h2>
+        <div class="cards">
+          <div class="card"><div class="icon">⬅➡</div><h3>A / D или ← →</h3><p>Ходьба и бег</p></div>
+          <div class="card"><div class="icon">⤒</div><h3>W / Space</h3><p>Прыжок. Держи — выше. У стены — wall jump</p></div>
+          <div class="card"><div class="icon">⇧</div><h3>Shift</h3><p>Dash — рывок (перезарядка 1.5 сек)</p></div>
+          <div class="card"><div class="icon">⤓</div><h3>S / ↓</h3><p>Кувырок — быстро вперёд, неуязвим к монстрам</p></div>
+          <div class="card"><div class="icon">⚔</div><h3>ЛКМ / J</h3><p>Удар киркой вблизи — 2 урона</p></div>
+          <div class="card"><div class="icon">🪃</div><h3>ПКМ / K</h3><p>Бросок кирки — 1 урон, возвращается</p></div>
+          <div class="card"><div class="icon">⟳</div><h3>R</h3><p>Рестарт уровня</p></div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-bestiary">
+        <h2>Бестиарий</h2>
+        <div class="cards wide">
+          <div class="card"><div class="icon">👹</div><h3>Гоблин-враг</h3><p>Патрулирует, делает рывок с кинжалом при приближении</p></div>
+          <div class="card"><div class="icon">🦇</div><h3>Летучая мышь</h3><p>Кружится вокруг, пикирует в игрока, потом отдыхает</p></div>
+          <div class="card"><div class="icon">🕷</div><h3>Паук</h3><p>Плюёт паутиной: замедляет игрока, а не убивает</p></div>
+          <div class="card"><div class="icon">🐢</div><h3>Голем</h3><p>Медленный, живучий, бросает камни по дуге</p></div>
+          <div class="card"><div class="icon">👻</div><h3>Призрак</h3><p>Исчезает и телепортируется рядом, виден за 0.5 сек</p></div>
+          <div class="card"><div class="icon">🐛</div><h3>Босс-червь</h3><p>3 фазы: ползает, зарывается, плюётся лавой</p></div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-traps">
+        <h2>Ловушки и механики</h2>
+        <div class="cards wide">
+          <div class="card"><div class="icon">💎</div><h3>Кристаллы</h3><p>Собери все, чтобы открыть флаг</p></div>
+          <div class="card"><div class="icon">🚩</div><h3>Флаг</h3><p>Конец уровня</p></div>
+          <div class="card"><div class="icon">🔥</div><h3>Лава</h3><p>Ямы, касание — смерть</p></div>
+          <div class="card"><div class="icon">🧪</div><h3>Кислота</h3><p>Зелёная лужа, смертельна</p></div>
+          <div class="card"><div class="icon">🧱</div><h3>Нестабильные стены</h3><p>Трясутся, обваливаются, восстанавливаются</p></div>
+          <div class="card"><div class="icon">💨</div><h3>Огнемёты</h3><p>Зарядка → выстрел → перезарядка</p></div>
+          <div class="card"><div class="icon">⚙</div><h3>Пилы</h3><p>Вращаются по рельсам</p></div>
+          <div class="card"><div class="icon">🔺</div><h3>Шипы</h3><p>Статичные и на потолке</p></div>
+          <div class="card"><div class="icon">🪨</div><h3>Падающие камни</h3><p>С предупреждением</p></div>
+          <div class="card"><div class="icon">🔘</div><h3>Пружины</h3><p>Подбрасывают высоко</p></div>
+          <div class="card"><div class="icon">🚪</div><h3>Двери и кнопки</h3><p>Наступил — дверь открылась</p></div>
+          <div class="card"><div class="icon">🌬</div><h3>Ветер</h3><p>Сносит в сторону</p></div>
+          <div class="card"><div class="icon">🌀</div><h3>Порталы</h3><p>Телепорт между точками</p></div>
+          <div class="card"><div class="icon">⬅➡</div><h3>Движущиеся платформы</h3><p>Ездят по рельсам</p></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">© 2026 Yasha's Original Game</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
